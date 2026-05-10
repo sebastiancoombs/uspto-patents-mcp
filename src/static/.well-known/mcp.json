@@ -1,0 +1,46 @@
+{
+  "manifestVersion": "1.0",
+  "protocolVersions": ["2025-06-18"],
+  "servers": [
+    {
+      "id": "uspto-patents-mcp",
+      "name": "USPTO Patents MCP (x402)",
+      "slug": "uspto-patents-mcp",
+      "category": "Intellectual Property & Research",
+      "description": "Pay-per-call x402 MCP for U.S. patent data via USPTO PatentsView v1: patents/search ($0.05), patents/by_id ($0.05), inventors/by_org ($0.07). Live on Cloudflare Workers. No signup, no API key — pay USDC on Base.",
+      "status": "stable",
+      "transport": {
+        "type": "http+sse",
+        "endpoint": "https://uspto-patents-mcp.mtree.workers.dev/mcp"
+      },
+      "authentication": {
+        "scheme": "x402",
+        "credentials": "Pay-per-call via x402 USDC on Base — no signup, no API key. Each call returns 402 with an EXACT-scheme requirement; agents pay 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de in Base USDC and retry with X-PAYMENT."
+      },
+      "capabilities": {
+        "tools": true,
+        "resources": false,
+        "prompts": false,
+        "logging": false
+      },
+      "docsUrl": "https://uspto-patents-mcp.mtree.workers.dev/agent-discovery",
+      "tools": [
+        {
+          "name": "/v1/patents/search",
+          "method": "GET",
+          "description": "Search U.S. granted patents on USPTO PatentsView v1 by free-text keyword. $0.05."
+        },
+        {
+          "name": "/v1/patents/by_id",
+          "method": "GET",
+          "description": "Fetch a full U.S. granted-patent record by patent number (title, abstract, claims, assignees, inventors, CPC codes). $0.05."
+        },
+        {
+          "name": "/v1/inventors/by_org",
+          "method": "GET",
+          "description": "Find top U.S. patent inventors at an assignee organization, ranked by total-patents count. $0.07."
+        }
+      ]
+    }
+  ]
+}

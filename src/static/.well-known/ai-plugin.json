@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "USPTO Patents MCP",
+  "name_for_model": "uspto_patents_mcp",
+  "description_for_human": "Search U.S. patents and inventors via USPTO PatentsView v1. Pay-per-call USDC on Base via x402 — no signup.",
+  "description_for_model": "Three pay-per-call x402 endpoints for U.S. patent data via USPTO PatentsView v1. (1) patents_search: free-text search over patent_title and patent_abstract, returns top 25 with patent_number / title / date / assignees / inventors / Google Patents link, $0.05. (2) patents_by_id: full record by patent_number including abstract, claims count, assignees, inventors, CPC classification codes, $0.05. (3) inventors_by_org: top inventors at an assignee organization ranked by inventor_total_num_patents, useful for hiring / M&A / IP-strategy intelligence, $0.07. All endpoints return 402 on first call; settle the x402 envelope (USDC on Base, payTo 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de) and retry with X-PAYMENT. Source-of-truth USPTO data, no fabrication, no signup.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://uspto-patents-mcp.mtree.workers.dev/openapi.yaml"
+  },
+  "logo_url": "https://uspto-patents-mcp.mtree.workers.dev/agent-discovery",
+  "contact_email": "hello@uspto-patents-mcp.mtree.workers.dev",
+  "legal_info_url": "https://uspto-patents-mcp.mtree.workers.dev/agent-discovery"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "uspto-patents-mcp",
+  "version": "0.1.0",
+  "description": "x402 MCP for U.S. patent data via USPTO PatentsView v1 (search, by-id, inventors-by-organization). Pay-per-call USDC on Base.",
+  "private": true,
+  "type": "module",
+  "main": "src/worker.js",
+  "scripts": {
+    "wrangler:dev": "wrangler dev",
+    "wrangler:deploy": "wrangler deploy",
+    "wrangler:dry-run": "wrangler deploy --dry-run --outdir=.wrangler-dryrun"
+  },
+  "dependencies": {
+    "@coinbase/x402": "^2.1.0",
+    "hono": "^4.6.0",
+    "x402-hono": "^1.2.0"
+  }
+}

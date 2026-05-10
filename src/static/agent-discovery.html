@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>USPTO Patents MCP — x402 pay-per-call</title>
+  <meta name="description" content="Three pay-per-call x402 endpoints for U.S. patent data via USPTO PatentsView v1: patents/search ($0.05), patents/by_id ($0.05), inventors/by_org ($0.07). Pay USDC on Base. No signup, no API key.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://uspto-patents-mcp.mtree.workers.dev/agent-discovery">
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.5 -apple-system,system-ui,sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    code, pre { font: 13px/1.5 ui-monospace,Menlo,monospace; }
+    pre { background: #f4f4f4; padding: 12px; overflow-x: auto; border-radius: 6px; }
+    h1, h2 { margin-top: 1.5em; }
+    .pill { display: inline-block; padding: 2px 8px; background: #eef; border-radius: 999px; font-size: 12px; margin-right: 4px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; border-bottom: 1px solid #ddd; padding: 6px 8px; }
+    @media (prefers-color-scheme: dark) {
+      pre { background: #1f1f1f; }
+      th, td { border-bottom-color: #333; }
+      .pill { background: #2a2a3a; }
+    }
+  </style>
+</head>
+<body>
+  <h1>USPTO Patents MCP <span class="pill">x402</span> <span class="pill">USDC on Base</span></h1>
+  <p><strong>Pay-per-call MCP for U.S. patent data via USPTO PatentsView v1.</strong> Three endpoints, no signup, no API key. Settle USDC on Base via x402.</p>
+
+  <h2>Endpoints</h2>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Source</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>GET /v1/patents/search?q=&amp;page=&amp;size=</code></td>
+        <td>USPTO PatentsView v1 — free-text patent search</td>
+        <td>$0.05</td>
+      </tr>
+      <tr>
+        <td><code>GET /v1/patents/by_id?patent_number=</code></td>
+        <td>USPTO PatentsView v1 — full record by patent number</td>
+        <td>$0.05</td>
+      </tr>
+      <tr>
+        <td><code>GET /v1/inventors/by_org?org=&amp;size=</code></td>
+        <td>USPTO PatentsView v1 — top inventors at an organization</td>
+        <td>$0.07</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Discovery surfaces</h2>
+  <ul>
+    <li><a href="/.well-known/agent-card.json"><code>/.well-known/agent-card.json</code></a> — Google A2A AgentCard</li>
+    <li><a href="/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a> — MCP server manifest</li>
+    <li><a href="/.well-known/ai-plugin.json"><code>/.well-known/ai-plugin.json</code></a> — OpenAI plugin manifest</li>
+    <li><a href="/openapi.yaml"><code>/openapi.yaml</code></a> — OpenAPI 3.1 spec</li>
+    <li><a href="/mcp"><code>/mcp</code></a> — MCP Streamable HTTP transport (JSON-RPC 2.0)</li>
+  </ul>
+
+  <h2>Quick start (curl)</h2>
+  <pre><code># 1) First call returns 402 with x402 envelope:
+curl -i 'https://uspto-patents-mcp.mtree.workers.dev/v1/patents/search?q=blockchain'
+
+# 2) Settle the envelope (sign EXACT-scheme USDC payment on Base, payTo as advertised),
+#    then retry with X-PAYMENT header. The response is the actual data.</code></pre>
+
+  <h2>Why this exists</h2>
+  <p>USPTO PatentsView v1 is a free, open public API but it speaks JSON-RPC-ish POST bodies that aren't a great fit for agent tool-use ergonomics. This service is the x402-native door — agents pay USDC for clean GET endpoints with thin, flattened response shapes optimized for prior-art research, IP diligence, and competitive landscaping. No signup, no human onboarding, no contracts.</p>
+
+  <h2>Source</h2>
+  <p>USPTO PatentsView v1 — <a href="https://patentsview.org/apis/api-endpoints/">patentsview.org/apis/api-endpoints/</a>. Open public API, no key required.</p>
+</body>
+</html>

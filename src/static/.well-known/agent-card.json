@@ -1,0 +1,95 @@
+{
+  "name": "USPTO Patents MCP",
+  "description": "Three pay-per-call x402 endpoints for U.S. patent data via USPTO PatentsView v1: patents/search ($0.05), patents/by_id ($0.05), inventors/by_org ($0.07). No signup, no API key — pay USDC on Base.",
+  "url": "https://uspto-patents-mcp.mtree.workers.dev",
+  "version": "0.1.0",
+  "documentationUrl": "https://uspto-patents-mcp.mtree.workers.dev/agent-discovery",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": ["x402"],
+    "credentials": "Pay-per-call via x402 USDC on Base — no signup, no API key. Each call returns 402 with an EXACT-scheme requirement; agents pay 0x1664530DC2A1CA350B1dbaD1Fc1F1a70c90fe4de in Base USDC and retry with X-PAYMENT."
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "patents-search",
+      "name": "U.S. Patent Search (USPTO PatentsView)",
+      "description": "Search U.S. granted patents on USPTO PatentsView v1 by free-text keyword over patent_title and patent_abstract. Returns top 25 results with patent_number, patent_title, patent_date, assignee organization(s), inventors, and a Google Patents UI link. Useful for prior-art research, competitive landscaping, and IP-due-diligence flows. $0.05/call.",
+      "tags": [
+        "patents",
+        "uspto",
+        "patentsview",
+        "intellectual-property",
+        "ip",
+        "prior-art",
+        "search",
+        "research",
+        "innovation",
+        "technology",
+        "rd",
+        "competitive-intelligence"
+      ],
+      "examples": [
+        "Find recent U.S. patents about blockchain consensus mechanisms",
+        "Search USPTO for granted patents mentioning zero-knowledge proofs in the abstract",
+        "Look up U.S. patents on lithium-ion battery cathode chemistry"
+      ],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "patents-by-id",
+      "name": "U.S. Patent Lookup by Number (USPTO PatentsView)",
+      "description": "Fetch a full U.S. granted-patent record from USPTO PatentsView v1 by patent number. Returns title, abstract, claims count, full assignee list (with country + entity type), full inventor list (with country), and CPC classification codes. Useful for prior-art deep-dives, claim-mapping, IP licensing diligence, and CPC-based portfolio analysis. $0.05/call.",
+      "tags": [
+        "patents",
+        "uspto",
+        "patentsview",
+        "patent-lookup",
+        "patent-number",
+        "cpc",
+        "claims",
+        "abstract",
+        "intellectual-property",
+        "ip-diligence"
+      ],
+      "examples": [
+        "Pull the full record for U.S. patent 11900000 including CPC codes",
+        "Get the abstract and assignees for patent number 10000000",
+        "Fetch patent 11500000 to extract its CPC classification for portfolio analysis"
+      ],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "inventors-by-org",
+      "name": "Top Inventors at an Organization (USPTO PatentsView)",
+      "description": "Find prolific U.S. patent inventors affiliated with a given assignee organization on USPTO PatentsView v1. Sorted by inventor_total_num_patents descending — surfaces top engineers and researchers at a company along with their last-known location. Useful for competitive hiring intelligence, M&A due diligence, IP-strategy mapping, and recruiter sourcing. $0.07/call.",
+      "tags": [
+        "inventors",
+        "uspto",
+        "patentsview",
+        "talent-intelligence",
+        "hiring",
+        "ma-diligence",
+        "ip-strategy",
+        "rd",
+        "assignee",
+        "organization",
+        "research-staff"
+      ],
+      "examples": [
+        "List the top 25 inventors at Coinbase Inc by total patents",
+        "Find the most prolific patent inventors at Apple Inc",
+        "Show me top inventors at OpenAI ranked by U.S. patent count"
+      ],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    }
+  ]
+}

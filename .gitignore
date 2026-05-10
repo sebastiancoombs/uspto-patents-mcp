@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.wrangler-dryrun/
+.env
+.env.local
+.dev.vars
+*.log
+.DS_Store

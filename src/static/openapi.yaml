@@ -1,0 +1,106 @@
+openapi: 3.1.0
+info:
+  title: USPTO Patents MCP
+  version: 0.1.0
+  description: |
+    Three pay-per-call x402 endpoints for U.S. patent data via USPTO PatentsView v1:
+    `patents/search` ($0.05), `patents/by_id` ($0.05), `inventors/by_org` ($0.07).
+    Pay USDC on Base — no signup, no API key.
+servers:
+  - url: https://uspto-patents-mcp.mtree.workers.dev
+x-pricing:
+  currency: USD
+  network: base
+  asset: USDC
+  endpoints:
+    - path: /v1/patents/search
+      method: GET
+      price: "$0.05"
+    - path: /v1/patents/by_id
+      method: GET
+      price: "$0.05"
+    - path: /v1/inventors/by_org
+      method: GET
+      price: "$0.07"
+paths:
+  /v1/patents/search:
+    get:
+      summary: Search U.S. granted patents (USPTO PatentsView v1)
+      description: |
+        Search U.S. granted patents on USPTO PatentsView v1 by free-text keyword over patent_title
+        and patent_abstract. Returns top 25 results with patent_number, title, issue date,
+        assignee organization(s), inventors, and a Google Patents UI link.
+        $0.05 per call via x402 USDC on Base. No upstream auth required.
+      operationId: patentsSearch
+      x-x402-price-usd: 0.05
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string, example: blockchain }
+          description: Free-text keyword (matches patent_title or patent_abstract).
+        - in: query
+          name: page
+          schema: { type: integer, example: 1, minimum: 1 }
+          description: Page index (1-based).
+        - in: query
+          name: size
+          schema: { type: integer, example: 25, minimum: 1, maximum: 100 }
+          description: Page size.
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Search results }
+  /v1/patents/by_id:
+    get:
+      summary: Fetch a U.S. granted-patent record by patent number
+      description: |
+        Fetch a full U.S. granted-patent record from USPTO PatentsView v1 by patent number.
+        Returns title, abstract, claims count, full assignee list, full inventor list, and CPC
+        classification codes. $0.05 per call via x402 USDC on Base.
+      operationId: patentsById
+      x-x402-price-usd: 0.05
+      parameters:
+        - in: query
+          name: patent_number
+          required: true
+          schema: { type: string, example: "11900000" }
+          description: USPTO granted-patent number (digits only, no US/B2 prefix).
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Patent record }
+        '400': { description: patent_number missing or invalid }
+  /v1/inventors/by_org:
+    get:
+      summary: Top inventors at an assignee organization (USPTO PatentsView)
+      description: |
+        Find prolific U.S. patent inventors affiliated with a given assignee organization
+        on USPTO PatentsView v1. Sorted by inventor_total_num_patents descending — surfaces
+        top engineers/researchers at a company for hiring intel, M&A diligence, IP-strategy.
+        $0.07 per call via x402 USDC on Base.
+      operationId: inventorsByOrg
+      x-x402-price-usd: 0.07
+      parameters:
+        - in: query
+          name: org
+          required: true
+          schema: { type: string, example: "Coinbase Inc" }
+          description: Assignee organization name (phrase match).
+        - in: query
+          name: size
+          schema: { type: integer, example: 25, minimum: 1, maximum: 100 }
+          description: Page size.
+      responses:
+        '402': { description: Payment required (x402 envelope) }
+        '200': { description: Inventor list }
+        '400': { description: org missing }
+  /healthz:
+    get:
+      summary: Liveness probe (unpaid)
+      operationId: healthz
+      responses:
+        '200': { description: Service is live }
+  /mcp:
+    post:
+      summary: MCP Streamable HTTP transport (JSON-RPC 2.0; unpaid catalog discovery)
+      operationId: mcpRpc
+      responses:
+        '200': { description: JSON-RPC response }
